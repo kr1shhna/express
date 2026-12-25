@@ -39,6 +39,12 @@ describe('exports', function(){
     assert.strictEqual(typeof express.application.set, 'function')
   })
 
+  it('should use Application constructor for application prototype', function(){
+    var Application = require('../lib/application');
+    assert.strictEqual(typeof Application, 'function');
+    assert.strictEqual(express.application, Application.prototype);
+  })
+
   it('should expose the request prototype', function(){
     assert.strictEqual(typeof express.request, 'object')
     assert.strictEqual(typeof express.request.accepts, 'function')
